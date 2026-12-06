@@ -75,7 +75,7 @@ function eat()
 
 function cout()
 {
-    cd "${OUT:?Couldn't locate out directory. Try setting OUT.}"
+    cd "${OUT:?Could not locate out directory. Try setting OUT.}"
 }
 
 export LLVM_AOSP_PREBUILTS_VERSION=$(build/soong/scripts/get_clang_version.py)
