@@ -1,0 +1,51 @@
+PRODUCT_BRAND ?= Project-404
+
+$(call inherit-product, $(SRC_TARGET_DIR)/product/updatable_apex.mk)
+
+# Bootanimation
+TARGET_BOOT_ANIMATION_RES ?= 1080
+ifeq ($(filter 720 1080 1440,$(TARGET_BOOT_ANIMATION_RES)),)
+    $(warning "Project 404: Unsupported TARGET_BOOT_ANIMATION_RES, forcing 1080p")
+    TARGET_BOOT_ANIMATION_RES := 1080
+endif
+PRODUCT_COPY_FILES += \
+    vendor/404/prebuilt/bootanimation/$(TARGET_BOOT_ANIMATION_RES).zip:$(TARGET_COPY_OUT_PRODUCT)/media/bootanimation.zip
+
+# ADB
+ifeq ($(TARGET_BUILD_VARIANT),eng)
+PRODUCT_SYSTEM_DEFAULT_PROPERTIES += ro.adb.secure=0
+else
+PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
+    ro.adb.secure=1 \
+    persist.sys.strictmode.disable=true
+endif
+
+PRODUCT_PRODUCT_PROPERTIES += \
+    ro.boot.vendor.overlay.theme=com.android.internal.systemui.navbar.gestural \
+    persist.sys.disable_rescue=true
+
+PRODUCT_SYSTEM_EXT_PROPERTIES += \
+    persist.arm64.memtag.system_server=off
+
+# HIDL
+DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += \
+    vendor/404/config/vendor_framework_compatibility_matrix.xml
+
+PRODUCT_PACKAGES += \
+    android.hidl.base@1.0 \
+    android.hidl.base@1.0.vendor \
+    android.hidl.manager@1.0 \
+    android.hidl.manager@1.0.vendor \
+    android.frameworks.sensorservice@1.0.vendor \
+    libwpa_client
+
+# Qualcomm
+$(call inherit-product-if-exists, device/qcom/common/common.mk)
+
+PRODUCT_PACKAGES += \
+    libqti_vndfwk_detect \
+    libqti_vndfwk_detect.vendor \
+    libvndfwk_detect_jni.qti \
+    libvndfwk_detect_jni.qti.vendor
+
+include vendor/404/config/version.mk
