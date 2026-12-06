@@ -1,4 +1,5 @@
 P404_VERSION := cnb
+P404_BUILD ?= $(TARGET_PRODUCT:p404_%=%)
 P404_BUILD_TYPE ?= Community
 P404_BUILD_DATE := $(shell date -u +%Y%m%d)
 
