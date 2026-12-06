@@ -34,3 +34,7 @@ $(foreach v,$(EXPORT_TO_SOONG),$(eval $(call addVar,$(v))))
 SOONG_CONFIG_NAMESPACES += aosp_vs_qva
 SOONG_CONFIG_aosp_vs_qva += aosp_or_qva
 SOONG_CONFIG_aosp_vs_qva_aosp_or_qva := qva
+
+SOONG_CONFIG_NAMESPACES += p404GlobalVars
+SOONG_CONFIG_p404GlobalVars += powershare_node
+SOONG_CONFIG_p404GlobalVars_powershare_node := $(TARGET_POWERSHARE_NODE)

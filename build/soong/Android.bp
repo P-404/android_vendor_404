@@ -113,3 +113,30 @@ cc_library_headers {
     name: "generated_kernel_headers",
     defaults: ["generated_kernel_header_defaults"],
 }
+
+cc_defaults {
+    name: "p404_aidl_defaults",
+    cflags: [
+        "-Wall",
+        "-Werror",
+        "-Wextra",
+    ],
+    static_libs: ["libbase"],
+}
+
+soong_config_module_type {
+    name: "powershare_node",
+    module_type: "cc_defaults",
+    config_namespace: "p404GlobalVars",
+    value_variables: ["powershare_node"],
+    properties: ["cppflags"],
+}
+
+powershare_node {
+    name: "powershare_node_defaults",
+    soong_config_variables: {
+        powershare_node: {
+            cppflags: ["-DPOWERSHARE_NODE=\"%s\""],
+        },
+    },
+}
