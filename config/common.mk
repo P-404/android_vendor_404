@@ -2,6 +2,8 @@ PRODUCT_BRAND ?= Project-404
 
 $(call inherit-product, $(SRC_TARGET_DIR)/product/updatable_apex.mk)
 
+PRODUCT_SOURCE_ROOT_DIRS += -prebuilts/misc/protobuf_vendorcompat
+
 # Bootanimation
 TARGET_BOOT_ANIMATION_RES ?= 1080
 ifeq ($(filter 720 1080 1440,$(TARGET_BOOT_ANIMATION_RES)),)
