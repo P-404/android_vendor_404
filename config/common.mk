@@ -52,6 +52,18 @@ PRODUCT_PACKAGES += \
     libvndfwk_detect_jni.qti_system \
     libvndfwk_detect_jni.qti_vendor
 
+# Dexpreopt
+DONT_DEXPREOPT_PREBUILTS := true
+
+# Permissions
+PRODUCT_COPY_FILES += \
+    vendor/404/config/permissions/default_permissions_com.google.android.deskclock.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/default-permissions/default_permissions_com.google.android.deskclock.xml \
+    vendor/404/config/permissions/privapp-permissions-hotword.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/privapp-permissions-hotword.xml \
+    vendor/404/config/permissions/privapp-permissions-p404-product.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/privapp-permissions-p404-product.xml
+
+PRODUCT_SYSTEM_EXT_PROPERTIES += \
+    ro.control_privapp_permissions?=log
+
 # GMS
 $(call inherit-product-if-exists, vendor/gms/products/gms.mk)
 
