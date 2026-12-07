@@ -71,6 +71,10 @@ PRODUCT_PRODUCT_PROPERTIES += \
     remote_provisioning.enable_rkpd=true \
     remote_provisioning.hostname=remoteprovisioning.googleapis.com
 
+# ThemePicker
+PRODUCT_PACKAGES += \
+    ThemePicker
+
 # Common overlays
 include vendor/overlays/404/packages.mk
 PRODUCT_PACKAGE_OVERLAYS += vendor/overlays/404/overlay
