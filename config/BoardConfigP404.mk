@@ -15,3 +15,5 @@ endif
 
 include vendor/404/config/BoardConfigKernel.mk
 include vendor/404/config/BoardConfigSoong.mk
+
+-include vendor/gms/products/board.mk

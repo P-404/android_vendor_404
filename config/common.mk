@@ -52,6 +52,9 @@ PRODUCT_PACKAGES += \
     libvndfwk_detect_jni.qti_system \
     libvndfwk_detect_jni.qti_vendor
 
+# GMS
+$(call inherit-product-if-exists, vendor/gms/products/gms.mk)
+
 # Common overlays
 include vendor/overlays/404/packages.mk
 PRODUCT_PACKAGE_OVERLAYS += vendor/overlays/404/overlay
