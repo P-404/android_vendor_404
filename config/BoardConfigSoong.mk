@@ -62,3 +62,5 @@ SOONG_CONFIG_aosp_vs_qva_aosp_or_qva := qva
 SOONG_CONFIG_NAMESPACES += p404GlobalVars
 SOONG_CONFIG_p404GlobalVars += powershare_node
 SOONG_CONFIG_p404GlobalVars_powershare_node := $(TARGET_POWERSHARE_NODE)
+SOONG_CONFIG_p404GlobalVars += target_camera_package_name
+SOONG_CONFIG_p404GlobalVars_target_camera_package_name := $(TARGET_CAMERA_PACKAGE_NAME)
