@@ -52,6 +52,20 @@ PRODUCT_PACKAGES += \
     libvndfwk_detect_jni.qti_system \
     libvndfwk_detect_jni.qti_vendor
 
+# Telephony
+$(call inherit-product, vendor/404/config/telephony.mk)
+
+# One-handed mode
+PRODUCT_PRODUCT_PROPERTIES += \
+    ro.support_one_handed_mode?=true
+
+# TextClassifier
+PRODUCT_PACKAGES += \
+    libtextclassifier_annotator_en_model \
+    libtextclassifier_annotator_universal_model \
+    libtextclassifier_actions_suggestions_universal_model \
+    libtextclassifier_lang_id_model
+
 # Inherit art options
 include vendor/404/config/art.mk
 
