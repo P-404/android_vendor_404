@@ -92,7 +92,9 @@ PRODUCT_SYSTEM_EXT_PROPERTIES += \
     ro.control_privapp_permissions?=log
 
 # GMS
-$(call inherit-product-if-exists, vendor/gms/products/gms.mk)
+ifneq ($(TARGET_NO_GAPPS),true)
+$(call inherit-product, vendor/gms/products/gms.mk)
+endif
 
 PRODUCT_PRODUCT_PROPERTIES += \
     remote_provisioning.enable_rkpd=true \
