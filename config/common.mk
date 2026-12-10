@@ -100,6 +100,10 @@ PRODUCT_SYSTEM_EXT_PROPERTIES += \
     ro.egl.blobcache.multifile=true \
     ro.egl.blobcache.multifile_limit=33554432
 
+# Credential manager
+PRODUCT_PACKAGES += \
+    android.software.credentials.prebuilt.xml
+
 # Stopped-state defaults for preinstalled packages
 PRODUCT_PACKAGES += \
     initial-package-stopped-states-aosp.xml
