@@ -79,6 +79,51 @@ PRODUCT_SYSTEM_EXT_PROPERTIES += \
 # Inherit art options
 include vendor/404/config/art.mk
 
+PRODUCT_SYSTEM_EXT_PROPERTIES += \
+    dalvik.vm.dex2oat64.enabled=true
+
+PRODUCT_PROPERTY_OVERRIDES += \
+    dalvik.vm.systemuicompilerfilter=speed
+
+# Java optimizations
+PRODUCT_MINIMIZE_JAVA_DEBUG_INFO := true
+SYSTEM_OPTIMIZE_JAVA := true
+SYSTEMUI_OPTIMIZE_JAVA := true
+
+# SurfaceFlinger
+PRODUCT_SYSTEM_EXT_PROPERTIES += \
+    debug.sf.frame_rate_multiple_threshold=60 \
+    ro.surface_flinger.enable_frame_rate_override=false
+
+# EGL blob cache
+PRODUCT_SYSTEM_EXT_PROPERTIES += \
+    ro.egl.blobcache.multifile=true \
+    ro.egl.blobcache.multifile_limit=33554432
+
+# Stopped-state defaults for preinstalled packages
+PRODUCT_PACKAGES += \
+    initial-package-stopped-states-aosp.xml
+
+# Camera
+PRODUCT_PACKAGES += \
+    Aperture
+
+# Tools
+PRODUCT_PACKAGES += \
+    curl \
+    fsck.exfat \
+    mkfs.exfat
+
+PRODUCT_PACKAGES += \
+    e2fsck.recovery \
+    resize2fs.recovery \
+    tune2fs.recovery
+
+# Protobuf vendor compat
+PRODUCT_PACKAGES += \
+    libprotobuf-cpp-full-3.9.1-vendorcompat \
+    libprotobuf-cpp-lite-3.9.1-vendorcompat
+
 # Dexpreopt
 DONT_DEXPREOPT_PREBUILTS := true
 
@@ -86,6 +131,7 @@ DONT_DEXPREOPT_PREBUILTS := true
 PRODUCT_COPY_FILES += \
     vendor/404/config/permissions/default_permissions_com.google.android.deskclock.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/default-permissions/default_permissions_com.google.android.deskclock.xml \
     vendor/404/config/permissions/privapp-permissions-hotword.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/privapp-permissions-hotword.xml \
+    vendor/404/config/permissions/org.lineageos.health.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/org.lineageos.health.xml \
     vendor/404/config/permissions/privapp-permissions-p404-product.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/privapp-permissions-p404-product.xml
 
 PRODUCT_SYSTEM_EXT_PROPERTIES += \
@@ -95,6 +141,9 @@ PRODUCT_SYSTEM_EXT_PROPERTIES += \
 ifneq ($(TARGET_NO_GAPPS),true)
 $(call inherit-product, vendor/gms/products/gms.mk)
 endif
+
+# Certified props for PIF
+$(call inherit-product-if-exists, vendor/gms_spoof/config.mk)
 
 PRODUCT_PRODUCT_PROPERTIES += \
     remote_provisioning.enable_rkpd=true \
