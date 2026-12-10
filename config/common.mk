@@ -90,6 +90,10 @@ PRODUCT_MINIMIZE_JAVA_DEBUG_INFO := true
 SYSTEM_OPTIMIZE_JAVA := true
 SYSTEMUI_OPTIMIZE_JAVA := true
 
+# Disable the package cache on boot
+PRODUCT_SYSTEM_EXT_PROPERTIES += \
+    pm.boot.disable_package_cache=true
+
 # SurfaceFlinger
 PRODUCT_SYSTEM_EXT_PROPERTIES += \
     debug.sf.frame_rate_multiple_threshold=60 \
