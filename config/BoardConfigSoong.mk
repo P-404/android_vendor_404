@@ -64,3 +64,8 @@ SOONG_CONFIG_p404GlobalVars += powershare_node
 SOONG_CONFIG_p404GlobalVars_powershare_node := $(TARGET_POWERSHARE_NODE)
 SOONG_CONFIG_p404GlobalVars += target_camera_package_name
 SOONG_CONFIG_p404GlobalVars_target_camera_package_name := $(TARGET_CAMERA_PACKAGE_NAME)
+
+# Camera service extension (torch strength)
+TARGET_CAMERA_SERVICE_EXT_LIB ?= libcameraservice_ext_lib
+SOONG_CONFIG_p404GlobalVars += target_libcameraservice_ext_lib
+SOONG_CONFIG_p404GlobalVars_target_libcameraservice_ext_lib := $(TARGET_CAMERA_SERVICE_EXT_LIB)
