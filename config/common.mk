@@ -150,6 +150,9 @@ ifneq ($(TARGET_NO_GAPPS),true)
 $(call inherit-product, vendor/gms/products/gms.mk)
 endif
 
+# Lockscreen clocks
+$(call inherit-product-if-exists, packages/apps/SystemUIClocks/clocks.mk)
+
 # Certified props for PIF
 $(call inherit-product-if-exists, vendor/gms_spoof/config.mk)
 
