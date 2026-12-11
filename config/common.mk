@@ -150,6 +150,10 @@ ifneq ($(TARGET_NO_GAPPS),true)
 $(call inherit-product, vendor/gms/products/gms.mk)
 endif
 
+# Wallpapers
+PRODUCT_PACKAGES += \
+    Covers
+
 # Lockscreen clocks
 $(call inherit-product-if-exists, packages/apps/SystemUIClocks/clocks.mk)
 
