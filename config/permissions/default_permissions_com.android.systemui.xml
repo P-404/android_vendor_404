@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     p404: SystemUI's smart tile looks up the calendar event a smartspace card shows, so it can
+     open that event (smartspace gives no event id).
+-->
+<exceptions>
+    <exception package="com.android.systemui">
+        <permission name="android.permission.READ_CALENDAR" fixed="false"/>
+    </exception>
+</exceptions>

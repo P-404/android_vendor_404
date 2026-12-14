@@ -138,6 +138,7 @@ DONT_DEXPREOPT_PREBUILTS := true
 # Permissions
 PRODUCT_COPY_FILES += \
     vendor/404/config/permissions/default_permissions_com.google.android.deskclock.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/default-permissions/default_permissions_com.google.android.deskclock.xml \
+    vendor/404/config/permissions/default_permissions_com.android.systemui.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/default-permissions/default_permissions_com.android.systemui.xml \
     vendor/404/config/permissions/privapp-permissions-hotword.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/privapp-permissions-hotword.xml \
     vendor/404/config/permissions/org.lineageos.health.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/org.lineageos.health.xml \
     vendor/404/config/permissions/privapp-permissions-p404-product.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/privapp-permissions-p404-product.xml
