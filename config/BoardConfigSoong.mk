@@ -69,3 +69,8 @@ SOONG_CONFIG_p404GlobalVars_target_camera_package_name := $(TARGET_CAMERA_PACKAG
 TARGET_CAMERA_SERVICE_EXT_LIB ?= libcameraservice_ext_lib
 SOONG_CONFIG_p404GlobalVars += target_libcameraservice_ext_lib
 SOONG_CONFIG_p404GlobalVars_target_libcameraservice_ext_lib := $(TARGET_CAMERA_SERVICE_EXT_LIB)
+
+# Vendor init extension
+TARGET_INIT_VENDOR_LIB ?= vendor_init
+SOONG_CONFIG_p404GlobalVars += target_init_vendor_lib
+SOONG_CONFIG_p404GlobalVars_target_init_vendor_lib := $(TARGET_INIT_VENDOR_LIB)
