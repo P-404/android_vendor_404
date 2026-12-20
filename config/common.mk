@@ -1,5 +1,12 @@
 PRODUCT_BRAND ?= Project-404
 
+# Signing
+ifneq ($(wildcard certs/releasekey.x509.pem),)
+PRODUCT_DEFAULT_DEV_CERTIFICATE := certs/releasekey
+PRODUCT_MAINLINE_BLUETOOTH_SEPOLICY_DEV_CERTIFICATES := $(dir $(PRODUCT_DEFAULT_DEV_CERTIFICATE))
+PRODUCT_CERTIFICATE_OVERRIDES += Bluetooth:com.android.bluetooth.certificate.p404
+endif
+
 $(call inherit-product, $(SRC_TARGET_DIR)/product/updatable_apex.mk)
 
 PRODUCT_SOURCE_ROOT_DIRS += -prebuilts/misc/protobuf_vendorcompat
