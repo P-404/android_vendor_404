@@ -1,4 +1,4 @@
-P404_VERSION := cnb
+P404_VERSION := Chikara
 P404_BUILD ?= $(TARGET_PRODUCT:p404_%=%)
 P404_BUILD_TYPE ?= Community
 # The build's date (UTC YYYYMMDD-HHMM) is filled in when build.prop is written, from
